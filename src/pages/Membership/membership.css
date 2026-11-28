@@ -1,0 +1,347 @@
+/* Adapted from Lucian UX/UI Prompt #056 · MIT License (c) 2026 Seokwoooo
+   Source supplied by the user: https://lucianlabs.dev/uxui-prompt/#056 */
+
+.membership-selector {
+  --membership-spring: cubic-bezier(.34, 1.45, .64, 1);
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.membership-selector *,
+.membership-selector *::before,
+.membership-selector *::after {
+  box-sizing: border-box;
+}
+
+.membership-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.membership-duration {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 360px;
+  align-self: center;
+  min-width: 0;
+  margin: 0 0 6px;
+  padding: 4px;
+  border: 1px solid var(--mui-palette-membership-line);
+  border-radius: 999px;
+  background: var(--mui-palette-membership-surface);
+}
+
+.membership-duration-knob {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 2);
+  border-radius: 999px;
+  background: var(--mui-palette-text-primary);
+  transition: transform .5s var(--membership-spring);
+  pointer-events: none;
+}
+
+.membership-duration-option {
+  position: relative;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  color: var(--mui-palette-membership-muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .3s;
+}
+
+.membership-duration-option input,
+.membership-plan input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.membership-duration-option:has(input:checked) {
+  color: var(--mui-palette-background-default);
+}
+
+.membership-duration-option:has(input:focus-visible),
+.membership-plan:has(input:focus-visible) {
+  outline: 2px solid var(--mui-palette-membership-accent);
+  outline-offset: 4px;
+}
+
+.membership-saving {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #FFB547, #FF6B8B);
+  color: #231820;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.membership-saving-wiggle {
+  animation: membership-wiggle .7s ease;
+}
+
+@keyframes membership-wiggle {
+  20% { transform: rotate(-10deg) scale(1.12); }
+  45% { transform: rotate(8deg) scale(1.12); }
+  70% { transform: rotate(-4deg); }
+}
+
+.membership-plans {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.membership-selection-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 108px;
+  border-radius: 22px;
+  box-shadow: 0 0 0 2px var(--mui-palette-membership-accent),
+    0 18px 34px -22px var(--mui-palette-membership-accent);
+  transition: transform .55s var(--membership-spring);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.membership-plan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 108px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: var(--mui-palette-membership-surface);
+  box-shadow: 0 0 0 1px var(--mui-palette-membership-line);
+  cursor: pointer;
+  transition: transform .35s var(--membership-spring), background-color .2s;
+}
+
+.membership-plan:hover {
+  background: var(--mui-palette-membership-hover);
+}
+
+.membership-plan:active {
+  transform: scale(.985);
+}
+
+.membership-radio-dot {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--mui-palette-membership-line);
+  display: grid;
+  place-items: center;
+  transition: box-shadow .3s;
+}
+
+.membership-radio-dot::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mui-palette-membership-accent);
+  transform: scale(0);
+  transition: transform .4s var(--membership-spring);
+}
+
+.membership-plan:has(input:checked) .membership-radio-dot {
+  box-shadow: inset 0 0 0 2px var(--mui-palette-membership-accent);
+}
+
+.membership-plan:has(input:checked) .membership-radio-dot::after {
+  transform: scale(1);
+}
+
+.membership-plan-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.membership-selector .membership-tier-name {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.membership-selector .membership-tier-description {
+  display: block;
+  margin-top: 3px;
+  color: var(--mui-palette-membership-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.membership-plan-price {
+  text-align: right;
+  flex: none;
+}
+
+.membership-price-digits {
+  display: flex;
+  justify-content: flex-end;
+  height: 30px;
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 30px;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.membership-digit-window {
+  height: 30px;
+  overflow: hidden;
+}
+
+.membership-digit-column {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--digit) * -30px));
+  transition: transform .7s var(--membership-spring);
+  transition-delay: calc(var(--digit-index) * 40ms);
+}
+
+.membership-digit-column > span {
+  height: 30px;
+  flex: none;
+}
+
+.membership-currency {
+  margin-left: 5px;
+}
+
+.membership-selector .membership-price-period {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mui-palette-membership-muted);
+}
+
+.membership-details {
+  padding: 10px 4px 0;
+}
+
+.membership-selector .membership-benefits-heading {
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.membership-benefits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.membership-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mui-palette-membership-muted);
+  animation: membership-benefit-in .45s var(--membership-spring) backwards;
+  animation-delay: calc(var(--benefit-index) * 40ms);
+}
+
+.membership-benefits svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  flex: none;
+  color: var(--mui-palette-membership-check);
+}
+
+@keyframes membership-benefit-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.membership-selector .membership-note,
+.membership-selector .membership-activation-note {
+  margin-top: 12px;
+  color: var(--mui-palette-membership-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.membership-selector .membership-total {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.membership-selector .membership-cta {
+  min-height: 54px;
+  border-radius: 17px;
+  text-transform: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .35s var(--membership-spring);
+}
+
+.membership-selector .membership-cta:active {
+  transform: scale(.97);
+}
+
+.membership-selector .membership-cta:focus-visible {
+  outline: 2px solid var(--mui-palette-membership-accent);
+  outline-offset: 4px;
+}
+
+.membership-selector .membership-activation-note {
+  margin-top: 0;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .membership-plan { padding: 14px 12px; gap: 8px; }
+  .membership-price-digits { font-size: 20px; }
+  .membership-selector .membership-tier-name { font-size: 16px; }
+  .membership-selector .membership-tier-description { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .membership-selector *,
+  .membership-selector *::before,
+  .membership-selector *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
