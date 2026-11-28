@@ -434,11 +434,14 @@ function Header() {
                 Manage schedule
               </MenuItem>
             )}
-            {user?.role === 'member' && (
-              <MenuItem component={RouterLink} to="/my-membership" onClick={closeAccount}>
+            {user?.role === 'member' && [
+              <MenuItem key="membership" component={RouterLink} to="/my-membership" onClick={closeAccount}>
                 My membership
+              </MenuItem>,
+              <MenuItem key="bookings" component={RouterLink} to="/my-bookings" onClick={closeAccount}>
+                My bookings
               </MenuItem>
-            )}
+            ]}
             {authError && (
               <Alert severity="error" sx={{ mx: 1, maxWidth: 280 }}>{authError}</Alert>
             )}

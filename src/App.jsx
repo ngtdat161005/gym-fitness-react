@@ -10,6 +10,7 @@ import ClassDetails from './pages/ClassDetails/index.jsx'
 import AdminSessions from './pages/Admin/Sessions/index.jsx'
 import Membership from './pages/Membership/index.jsx'
 import MyMembership from './pages/MyMembership/index.jsx'
+import MyBookings from './pages/MyBookings/index.jsx'
 import RequireAuth from './components/RequireAuth/RequireAuth.jsx'
 import ScheduleProvider from './context/ScheduleProvider.jsx'
 function App() {
@@ -30,6 +31,7 @@ function App() {
         </Route>
         <Route element={<RequireAuth role="member" />}>
           <Route path="/my-membership" element={<MyMembership />} />
+          <Route path="/my-bookings" element={<MyBookings />} />
         </Route>
         <Route path="/membership" element={<Membership />} />
         <Route path="/contact" element={<Contact />} />
