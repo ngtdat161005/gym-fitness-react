@@ -1,16 +1,14 @@
-import { getFacilityName } from '../../data/facilities.js'
 import { useContext } from 'react'
 import Box from '@mui/material/Box'
-import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
 import Breadcrumbs from '@mui/material/Breadcrumbs'
 import Link from '@mui/material/Link'
-import Button from '@mui/material/Button'
 import { Link as RouterLink, useParams, useSearchParams } from 'react-router-dom'
 import DataContext from '../../context/DataContext.js'
 import DataStatus from '../../components/DataStatus/DataStatus.jsx'
 import usePublicSchedule from '../../hooks/usePublicSchedule.js'
 import WeeklySchedule from '../../components/WeeklySchedule/WeeklySchedule.jsx'
+import SelectedSession from './SelectedSession.jsx'
 
 function ClassDetails() {
   const { id } = useParams()
@@ -62,16 +60,7 @@ function ClassDetails() {
       </Typography>
 
       {selectedSession && (
-        <Paper variant="outlined" sx={{ p: 3, mb: 4, borderColor: 'schedule.line', backgroundColor: 'schedule.surface' }}>
-          <Typography component="h2" variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>Your selected session</Typography>
-          <Typography sx={{ mb: 1 }}>{new Date(selectedSession.date + 'T12:00:00').toLocaleDateString('en-GB', {
-            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-          })} · {selectedSession.startTime} – {selectedSession.endTime}</Typography>
-          <Typography sx={{ mb: 2 }}>Trainer: {trainer?.name}</Typography>
-          <Typography sx={{ mb: 2 }}>Location: {getFacilityName(selectedSession.facility)}</Typography>
-          <Typography sx={{ color: 'text.secondary', mb: 3 }}>A Diamond or VIP membership valid on the session date is required to book group classes.</Typography>
-          <Button component={RouterLink} to="/login" variant="contained">Login to book</Button>
-        </Paper>
+        <SelectedSession session={selectedSession} className={fitnessClass.name} trainerName={trainer?.name} />
       )}
 
       <Typography component="h2" variant="h5" sx={{ fontWeight: 'bold', mb: 3 }}>
