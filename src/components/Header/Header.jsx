@@ -1,12 +1,5 @@
-import { useColorScheme } from '@mui/material/styles'
-import InputLabel from '@mui/material/InputLabel'
 import MenuItem from '@mui/material/MenuItem'
-import FormControl from '@mui/material/FormControl'
-import Select from '@mui/material/Select'
 import Box from '@mui/material/Box'
-import LightModeIcon from '@mui/icons-material/LightMode'
-import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
-import SettingsBrightnessIcon from '@mui/icons-material/SettingsBrightness'
 import Typography from '@mui/material/Typography'
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
 import Link from '@mui/material/Link'
@@ -21,48 +14,6 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom'
 import Menu from '@mui/material/Menu'
 import Alert from '@mui/material/Alert'
 import AuthContext from '../../context/AuthContext.js'
-
-function ModeSelector() {
-  const { mode, setMode } = useColorScheme()
-
-
-  const handleChange = (event) => {
-    const selectedMode = event.target.value
-    setMode(selectedMode)
-  }
-
-  return (
-    <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
-      <InputLabel id="label-select-dark-light-mode">Mode</InputLabel>
-      <Select
-        labelId="label-select-dark-light-mode"
-        id="select-dark-light-mode"
-        value={mode}
-        label="Mode"
-        onChange={handleChange}
-      >
-        <MenuItem value="light">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <LightModeIcon fontSize="small" color="primary" />
-          Light
-          </div>
-        </MenuItem>
-        <MenuItem value="dark">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <DarkModeOutlinedIcon fontSize="small" color="primary" />
-          Dark
-          </div>
-        </MenuItem>
-        <MenuItem value="system">
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <SettingsBrightnessIcon fontSize="small" color="primary" />
-          System
-          </Box>
-        </MenuItem>
-      </Select>
-    </FormControl>
-  )
-}
 
 function Header() {
   const { user, loading, logout } = useContext(AuthContext)
@@ -449,8 +400,6 @@ function Header() {
               {loggingOut ? 'Logging out...' : 'Logout'}
             </MenuItem>
           </Menu>
-
-          <ModeSelector />
 
           <IconButton
             size="small"

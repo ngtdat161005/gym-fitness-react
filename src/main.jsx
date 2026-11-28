@@ -7,6 +7,13 @@ import theme from './theme.js'
 import { BrowserRouter } from 'react-router-dom'
 import DataProvider from './context/DataProvider.jsx'
 import AuthProvider from './context/AuthProvider.jsx'
+// Ignore the previously saved light/system preference.
+try {
+  localStorage.setItem('mui-mode', 'dark')
+} catch {
+  // CssVarsProvider uses defaultMode when browser storage is unavailable.
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <CssVarsProvider theme={theme} defaultMode="dark">
