@@ -1,0 +1,43 @@
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
+import Link from '@mui/material/Link'
+
+function Contact() {
+  return (
+    <Box
+      sx={{
+        maxWidth: 1200,
+        mx: 'auto',
+        px: 2,
+        py: 6
+      }}
+    >
+      <Typography
+        component="h1"
+        variant="h3"
+        sx={{ fontWeight: 'bold', mb: 3 }}
+      >
+        Contact Us
+      </Typography>
+
+      <Typography sx={{ color: 'text.secondary', mb: 4 }}>
+        Contact us for information about our gyms,
+        memberships and group classes.
+      </Typography>
+
+      <Typography component="h2" variant="h6" sx={{ mb: 2 }}>
+        Customer Support
+      </Typography>
+
+      <Typography sx={{ mb: 2 }}>
+        Phone: +84 000 000 000
+      </Typography>
+
+      <Link href="mailto:hello@gymfitness.example">
+        hello@gymfitness.example
+      </Link>
+    </Box>
+  )
+}
+
+export default Contact
