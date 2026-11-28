@@ -51,6 +51,18 @@ function AuthProvider({ children }) {
     })
   }
 
+  async function updateProfile(fullName, phone) {
+    const accountId = user.id
+    const data = await apiFetch('member/profile.php', {
+      method: 'POST', body: { fullName, phone }
+    })
+    setUser((current) => {
+      if (!current || current.id !== accountId) return current
+      return { ...current, name: data.fullName }
+    })
+    return data
+  }
+
   async function logout() {
     await apiFetch('auth/logout.php', { method: 'POST' })
     setUser(null)
@@ -58,7 +70,7 @@ function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, error, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, error, login, register, logout, updateProfile }}>
       {children}
     </AuthContext.Provider>
   )

@@ -393,6 +393,9 @@ function Header() {
                 My bookings
               </MenuItem>
             ]}
+            <MenuItem component={RouterLink} to="/profile" onClick={closeAccount}>
+              Profile
+            </MenuItem>
             {authError && (
               <Alert severity="error" sx={{ mx: 1, maxWidth: 280 }}>{authError}</Alert>
             )}

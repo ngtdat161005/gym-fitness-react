@@ -11,6 +11,7 @@ import AdminSessions from './pages/Admin/Sessions/index.jsx'
 import Membership from './pages/Membership/index.jsx'
 import MyMembership from './pages/MyMembership/index.jsx'
 import MyBookings from './pages/MyBookings/index.jsx'
+import Profile from './pages/Profile/index.jsx'
 import RequireAuth from './components/RequireAuth/RequireAuth.jsx'
 import ScheduleProvider from './context/ScheduleProvider.jsx'
 function App() {
@@ -28,6 +29,9 @@ function App() {
               <AdminSessions />
             </ScheduleProvider>
           } />
+        </Route>
+        <Route element={<RequireAuth />}>
+          <Route path="/profile" element={<Profile />} />
         </Route>
         <Route element={<RequireAuth role="member" />}>
           <Route path="/my-membership" element={<MyMembership />} />
