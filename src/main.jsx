@@ -6,11 +6,12 @@ import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/s
 import theme from './theme.js'
 import { BrowserRouter } from 'react-router-dom'
 import AuthProvider from './context/AuthProvider.jsx'
+import DataProvider from './context/DataProvider.jsx'
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <CssVarsProvider theme={theme} defaultMode="dark">
       <CssBaseline />
-      <BrowserRouter><AuthProvider><App /></AuthProvider></BrowserRouter>
+      <BrowserRouter><AuthProvider><DataProvider><App /></DataProvider></AuthProvider></BrowserRouter>
     </CssVarsProvider>
   </React.StrictMode>
 )
