@@ -10,12 +10,15 @@ import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
 import { useContext, useState } from 'react'
 import Alert from '@mui/material/Alert'
 import AuthContext from '../../context/AuthContext.js'
+import { isValidPhone } from '../../utils/validation.js'
 
 function Register() {
   usePageMeta(pageMeta.register.title, pageMeta.register.description)
   const { register, loading } = useContext(AuthContext)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
+  const [phoneNumber, setPhoneNumber] = useState('')
+  const phoneError = !isValidPhone(phoneNumber.trim())
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -40,6 +43,10 @@ function Register() {
     const fullName = form.elements.full_name.value.trim()
     const email = form.elements.email.value.trim()
     const phone = form.elements.phone.value.trim()
+    setPhoneNumber(phone)
+    if (!isValidPhone(phone)) {
+      return
+    }
     setSubmitting(true)
     setError('')
 
@@ -135,7 +142,11 @@ function Register() {
             name="phone"
             type="tel"
             autoComplete="tel"
-            inputProps={{ maxLength: 20 }}
+            value={phoneNumber}
+            onChange={(event) => setPhoneNumber(event.target.value)}
+            error={phoneError}
+            helperText={phoneError ? 'Enter 10 digits, starting with 0.' : '10 digits, starting with 0'}
+            inputProps={{ maxLength: 10, inputMode: 'numeric' }}
             fullWidth
           />
 
