@@ -1,24 +1,72 @@
 import { useContext, useState } from 'react'
+import { Link as RouterLink } from 'react-router-dom'
 import Dialog from '@mui/material/Dialog'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
 import TextField from '@mui/material/TextField'
 import MenuItem from '@mui/material/MenuItem'
+import ListSubheader from '@mui/material/ListSubheader'
 import Button from '@mui/material/Button'
 import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Checkbox from '@mui/material/Checkbox'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import { getMonthlySessionDates } from '../../../utils/scheduleDates.js'
+import { schedulePeriods, minutesToTime, getSessionEndTime } from '../../../utils/schedulePeriods.js'
 import DataContext from '../../../context/DataContext.js'
 import facilities from '../../../data/facilities.js'
-import {
-  schedulePeriods,
-  minutesToTime,
-  getSessionEndTime,
-  getSessionPeriod
-} from '../../../utils/schedulePeriods.js'
+import CancelSessionDialog from './CancelSessionDialog.jsx'
+
+// Start times grouped by period. A 2-hour session must fit inside one period,
+// so the last start time of the morning (07:00-12:00) is 10:00.
+const validStartTimes = []
+const startTimeOptions = []
+for (const period of schedulePeriods) {
+  startTimeOptions.push(<ListSubheader key={period.id}>{period.label}</ListSubheader>)
+  for (let minute = period.start; minute + 120 <= period.end; minute += 60) {
+    const time = minutesToTime(minute)
+    validStartTimes.push(time)
+    startTimeOptions.push(<MenuItem key={time} value={time}>{time}</MenuItem>)
+  }
+}
+
+function isValidFacility(id) {
+  return facilities.some((facility) => facility.id === id)
+}
+
+// Returns an error message, or '' when the form can be sent to the server.
+// The server checks the same rules again.
+function validateSession({ form, session, slotLocked, repeatMonth, bookedCount, classes, trainers }) {
+  const isNew = session.id === null
+  const minimumCapacity = Math.max(1, bookedCount)
+
+  if (!validStartTimes.includes(form.startTime)) {
+    return 'Choose a valid whole-hour start time.'
+  }
+  if (slotLocked && (form.startTime !== session.startTime || form.date !== session.date)) {
+    return 'The date and time must match the selected calendar slot.'
+  }
+  if (isNew && repeatMonth && getMonthlySessionDates(form.date, form.startTime).length === 0) {
+    return 'There are no future sessions for this weekday and time in the selected month.'
+  }
+  if (isNew && !repeatMonth && new Date(form.date + 'T' + form.startTime) <= new Date()) {
+    return 'A session cannot be created in the past.'
+  }
+  if (!isValidFacility(form.facility)) {
+    return 'Choose a gym location.'
+  }
+  const capacity = Number(form.capacity)
+  if (!Number.isInteger(capacity) || capacity < minimumCapacity) {
+    return 'Capacity must be a whole number of at least ' + minimumCapacity + '.'
+  }
+  const classExists = classes.some((item) => item.id === Number(form.classId))
+  const trainerExists = trainers.some((item) => item.id === Number(form.trainerId))
+  if (!classExists || !trainerExists) {
+    return 'Choose a valid class and trainer.'
+  }
+  return ''
+}
 
 function SessionDialog({ session, slotLocked = false, onClose, onSave }) {
   const { classes, trainers } = useContext(DataContext)
@@ -26,80 +74,25 @@ function SessionDialog({ session, slotLocked = false, onClose, onSave }) {
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [repeatMonth, setRepeatMonth] = useState(session.id === null)
-  const [periodId, setPeriodId] = useState(() => {
-    return getSessionPeriod(session.startTime, session.endTime)?.id || 'morning'
-  })
-  const period = schedulePeriods.find((item) => item.id === periodId)
+  const [confirmingCancel, setConfirmingCancel] = useState(false)
+
+  const isNew = session.id === null
+  const isCancelled = session.status === 'cancelled'
+  const bookedCount = session.bookedCount || 0
   const endTime = getSessionEndTime(form.startTime)
-  const startTimes = []
-  for (let minute = period.start; minute + 120 <= period.end; minute += 60) {
-    startTimes.push(minutesToTime(minute))
-  }
-  const monthlyDates = getMonthlySessionDates(form.date, form.startTime)
+  const weekday = new Date(form.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long' })
 
   function handleChange(event) {
     setForm({ ...form, [event.target.name]: event.target.value })
     setError('')
   }
 
-  function handlePeriodChange(event) {
-    const nextPeriod = schedulePeriods.find((item) => item.id === event.target.value)
-    setPeriodId(nextPeriod.id)
-    setForm({ ...form, startTime: minutesToTime(nextPeriod.start) })
-    setError('')
-  }
-
-  async function handleSubmit(event) {
-    event.preventDefault()
+  async function save(values, repeat) {
     if (saving) return
-
-    if (!startTimes.includes(form.startTime)) {
-      setError('Choose a whole-hour start time, such as 07:00 or 08:00.')
-      return
-    }
-    if (slotLocked && (form.startTime !== session.startTime || form.date !== session.date)) {
-      setError('The date and time must match the selected calendar slot.')
-      return
-    }
-    if (session.id === null && repeatMonth && monthlyDates.length === 0) {
-      setError('There are no future sessions for this weekday and time in the selected month.')
-      return
-    }
-    if (session.id === null && !repeatMonth && new Date(form.date + 'T' + form.startTime) <= new Date()) {
-      setError('A session cannot be created in the past.')
-      return
-    }
-
-    if (!facilities.some((facility) => facility.id === form.facility)) {
-      setError('Choose a valid gym location.')
-      return
-    }
-
-    const sessionPeriod = getSessionPeriod(form.startTime, endTime)
-    if (!sessionPeriod || sessionPeriod.id !== periodId) {
-      setError('The full 2-hour session must stay within the selected time period.')
-      return
-    }
-    if (!Number.isInteger(Number(form.capacity)) || Number(form.capacity) < 1) {
-      setError('Capacity must be a positive whole number.')
-      return
-    }
-    if (!classes.some((item) => item.id === Number(form.classId)) ||
-        !trainers.some((item) => item.id === Number(form.trainerId))) {
-      setError('Choose a valid class and trainer.')
-      return
-    }
-
     setSaving(true)
     setError('')
     try {
-      await onSave({
-        ...form,
-        endTime,
-        classId: Number(form.classId),
-        trainerId: Number(form.trainerId),
-        capacity: Number(form.capacity)
-      }, repeatMonth)
+      await onSave(values, repeat)
     } catch (error) {
       setError(error.message)
     } finally {
@@ -107,105 +100,126 @@ function SessionDialog({ session, slotLocked = false, onClose, onSave }) {
     }
   }
 
+  async function handleSubmit(event) {
+    event.preventDefault()
+    const message = validateSession({ form, session, slotLocked, repeatMonth, bookedCount, classes, trainers })
+    if (message) {
+      setError(message)
+      return
+    }
+    await save({
+      ...form,
+      endTime,
+      classId: Number(form.classId),
+      trainerId: Number(form.trainerId),
+      capacity: Number(form.capacity)
+    }, repeatMonth)
+  }
+
+  // Cancel and restore only change the status. The rest of the saved session stays the same.
+  async function changeStatus() {
+    setConfirmingCancel(false)
+    const status = isCancelled ? 'scheduled' : 'cancelled'
+    await save({ ...session, status }, false)
+  }
+
+  function handleStatusButton() {
+    if (!isValidFacility(session.facility)) {
+      setError('Choose a gym location and save the session before changing its status.')
+      return
+    }
+    if (isCancelled) {
+      changeStatus()
+    } else {
+      setConfirmingCancel(true)
+    }
+  }
+
   return (
-    <Dialog open onClose={saving ? undefined : onClose} fullWidth maxWidth="sm" aria-labelledby="session-dialog-title">
-      <Box component="form" onSubmit={handleSubmit}>
-        <DialogTitle id="session-dialog-title">
-          {session.id === null ? 'Add Session' : 'Edit Session'}
-        </DialogTitle>
-        <DialogContent>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, pt: 1 }}>
-            {error && <Alert severity="error" role="alert">{error}</Alert>}
+    <>
+      <Dialog open onClose={saving ? undefined : onClose} fullWidth maxWidth="sm"
+        aria-labelledby="session-dialog-title">
+        <Box component="form" onSubmit={handleSubmit}>
+          <DialogTitle id="session-dialog-title">{isNew ? 'Add session' : 'Edit session'}</DialogTitle>
+          <DialogContent>
+            {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+            <Box sx={{ display: 'grid', gap: 3, pt: 1 }}>
+              <TextField select label="Class" name="classId" value={form.classId}
+                onChange={handleChange} required disabled={saving}>
+                {classes.map((item) => <MenuItem key={item.id} value={item.id}>{item.name}</MenuItem>)}
+              </TextField>
 
-            <TextField select label="Class" name="classId" value={form.classId}
-              onChange={handleChange} required fullWidth>
-              {classes.map((fitnessClass) => (
-                <MenuItem key={fitnessClass.id} value={fitnessClass.id}>{fitnessClass.name}</MenuItem>
-              ))}
-            </TextField>
+              <TextField select label="Trainer" name="trainerId" value={form.trainerId}
+                onChange={handleChange} required disabled={saving}>
+                {trainers.map((item) => <MenuItem key={item.id} value={item.id}>{item.name}</MenuItem>)}
+              </TextField>
 
-            <TextField select label="Trainer" name="trainerId" value={form.trainerId}
-              onChange={handleChange} required fullWidth>
-              {trainers.map((trainer) => (
-                <MenuItem key={trainer.id} value={trainer.id}>{trainer.name}</MenuItem>
-              ))}
-            </TextField>
+              <TextField select label="Location" name="facility" value={form.facility}
+                onChange={handleChange} required disabled={saving}>
+                <MenuItem value="" disabled>Select a location</MenuItem>
+                {facilities.map((item) => <MenuItem key={item.id} value={item.id}>{item.name}</MenuItem>)}
+              </TextField>
 
-            <TextField select label="Location" name="facility" value={form.facility}
-              onChange={handleChange} required fullWidth>
-              <MenuItem value="" disabled>Select a location</MenuItem>
-              {facilities.map((facility) => (
-                <MenuItem key={facility.id} value={facility.id}>{facility.name}</MenuItem>
-              ))}
-            </TextField>
+              <TextField label="Date" name="date" type="date" value={form.date}
+                onChange={handleChange} required disabled={saving}
+                InputLabelProps={{ shrink: true }} InputProps={{ readOnly: slotLocked }} />
 
-            <TextField label="Date" name="date" type="date" value={form.date}
-              onChange={handleChange} InputLabelProps={{ shrink: true }}
-              InputProps={{ readOnly: slotLocked }} required fullWidth />
-
-            <TextField select label="Time period" value={periodId} onChange={handlePeriodChange} disabled={slotLocked} fullWidth>
-              {schedulePeriods.map((item) => (
-                <MenuItem key={item.id} value={item.id}>
-                  {item.label} ({minutesToTime(item.start)}–{minutesToTime(item.end)})
-                </MenuItem>
-              ))}
-            </TextField>
-
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 3 }}>
-              <TextField
-                select
-                label="Start time"
-                name="startTime"
-                value={form.startTime}
-                onChange={handleChange}
-                disabled={slotLocked}
-                required
-                fullWidth
-              >
-                {!startTimes.includes(form.startTime) && (
+              <TextField select label="Start time" name="startTime" value={form.startTime}
+                onChange={handleChange} required disabled={saving || slotLocked}
+                helperText={'Ends ' + endTime + ' (2 hours)'}>
+                {!validStartTimes.includes(form.startTime) && (
                   <MenuItem value={form.startTime} disabled>{form.startTime} (current)</MenuItem>
                 )}
-                {startTimes.map((time) => <MenuItem key={time} value={time}>{time}</MenuItem>)}
+                {startTimeOptions}
               </TextField>
-              <TextField
-                label="End time"
-                type="time"
-                disabled
-                value={endTime}
-                InputLabelProps={{ shrink: true }}
-                InputProps={{ readOnly: true }}
-                fullWidth
-              />
-            </Box>
 
-            {session.id === null && (
-              <Box>
+              {isNew && (
                 <FormControlLabel
-                  control={<Checkbox checked={repeatMonth}
-                    onChange={(event) => setRepeatMonth(event.target.checked)} />}
-                  label="Set schedule for the whole month"
+                  label={'Repeat every ' + weekday + ' until end of month'}
+                  control={
+                    <Checkbox checked={repeatMonth} disabled={saving}
+                      onChange={(event) => setRepeatMonth(event.target.checked)} />
+                  }
                 />
-              </Box>
+              )}
+
+              <TextField label="Capacity" name="capacity" type="number" value={form.capacity}
+                onChange={handleChange} required disabled={saving}
+                inputProps={{ min: Math.max(1, bookedCount), step: 1 }}
+                helperText={bookedCount > 0 ? 'At least ' + bookedCount + ' (already booked)' : undefined} />
+
+              {!isNew && (
+                <Button component={RouterLink} to={'/admin/classes?tab=bookings&sessionId=' + session.id}
+                  disabled={saving} sx={{ justifySelf: 'start' }}>
+                  View bookings ({bookedCount})
+                </Button>
+              )}
+            </Box>
+          </DialogContent>
+
+          <DialogActions sx={{ px: 3, pb: 3, flexWrap: 'wrap', gap: 1 }}>
+            {!isNew && (
+              <Button color={isCancelled ? 'primary' : 'error'} onClick={handleStatusButton}
+                disabled={saving} sx={{ mr: 'auto' }}>
+                {isCancelled ? 'Restore session' : 'Cancel session'}
+              </Button>
             )}
+            <Button onClick={onClose} disabled={saving}>Close</Button>
+            <Button type="submit" variant="contained" disabled={saving}>
+              {saving ? 'Saving...' : 'Save session'}
+            </Button>
+          </DialogActions>
+        </Box>
+      </Dialog>
 
-            <TextField label="Capacity" name="capacity" type="number" value={form.capacity}
-              onChange={handleChange} inputProps={{ min: 1, step: 1 }} required fullWidth />
-
-            <TextField select label="Status" name="status" value={form.status}
-              onChange={handleChange} required fullWidth>
-              <MenuItem value="scheduled">Scheduled</MenuItem>
-              <MenuItem value="cancelled">Cancelled</MenuItem>
-            </TextField>
-          </Box>
-        </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 3 }}>
-          <Button onClick={onClose} disabled={saving}>Cancel</Button>
-          <Button type="submit" variant="contained" disabled={saving}>
-            {saving ? 'Saving...' : 'Save Session'}
-          </Button>
-        </DialogActions>
-      </Box>
-    </Dialog>
+      <CancelSessionDialog
+        open={confirmingCancel}
+        bookedCount={bookedCount}
+        saving={saving}
+        onKeep={() => setConfirmingCancel(false)}
+        onConfirm={changeStatus}
+      />
+    </>
   )
 }
 

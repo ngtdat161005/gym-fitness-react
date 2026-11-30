@@ -34,7 +34,7 @@ function Login() {
       let destination = '/'
 
       if (user.role === 'admin') {
-        destination = '/admin/sessions'
+        destination = '/admin/classes'
       }
 
       if (from && from.pathname.startsWith('/') && !from.pathname.startsWith('//')) {

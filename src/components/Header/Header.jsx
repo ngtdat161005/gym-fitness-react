@@ -381,8 +381,8 @@ function Header() {
               {user?.role === 'admin' ? 'Admin account' : 'Member account'}
             </MenuItem>
             {user?.role === 'admin' && (
-              <MenuItem component={RouterLink} to="/admin/sessions" onClick={closeAccount}>
-                Manage schedule
+              <MenuItem component={RouterLink} to="/admin/classes" onClick={closeAccount}>
+                Admin panel
               </MenuItem>
             )}
             {user?.role === 'member' && [
