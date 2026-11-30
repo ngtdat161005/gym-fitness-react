@@ -8,6 +8,7 @@ function FacilityCard({ id, title, location, mapUrl, image, imageAlt }) {
     <Box
       id={id}
       sx={{
+        scrollMarginTop: (theme) => theme.trello.appBarHeight,
         backgroundColor: 'background.paper',
         borderRadius: 2,
         overflow: 'hidden'

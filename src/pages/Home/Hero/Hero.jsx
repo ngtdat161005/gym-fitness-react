@@ -8,6 +8,7 @@ function Hero() {
       component="section"
       id="home"
       sx={{
+        scrollMarginTop: (theme) => theme.trello.appBarHeight,
         minHeight : '100vh',
         paddingTop : (theme) => theme.trello.appBarHeight,
         display : 'flex',

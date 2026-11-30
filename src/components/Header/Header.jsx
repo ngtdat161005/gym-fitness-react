@@ -183,7 +183,8 @@ function Header() {
           }}
         >
           <Link
-            href="/#home"
+            component={RouterLink}
+            to={{ pathname: '/', hash: '#home' }}
             color="inherit"
             underline="none"
             sx={{
@@ -196,7 +197,8 @@ function Header() {
             Home
           </Link>
           <Link
-            href="/#about"
+            component={RouterLink}
+            to={{ pathname: '/', hash: '#about' }}
             color="inherit"
             underline="none"
             sx={{
@@ -255,24 +257,24 @@ function Header() {
                 }}
               >
                 <MenuItem
-                  component="a"
-                  href="/#gym-district-1"
+                  component={RouterLink}
+                  to={{ pathname: '/', hash: '#gym-district-1' }}
                   onClick={closeMenu}
                 >
                   District 1
                 </MenuItem>
 
                 <MenuItem
-                  component="a"
-                  href="/#gym-district-7"
+                  component={RouterLink}
+                  to={{ pathname: '/', hash: '#gym-district-7' }}
                   onClick={closeMenu}
                 >
                   District 7
                 </MenuItem>
 
                 <MenuItem
-                  component="a"
-                  href="/#gym-thu-duc"
+                  component={RouterLink}
+                  to={{ pathname: '/', hash: '#gym-thu-duc' }}
                   onClick={closeMenu}
                 >
                   Thu Duc
@@ -281,7 +283,8 @@ function Header() {
             )}
           </Box>
           <Link
-            href="/#services"
+            component={RouterLink}
+            to={{ pathname: '/', hash: '#services' }}
             color="inherit"
             underline="none"
             sx={{

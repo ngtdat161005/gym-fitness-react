@@ -1,3 +1,4 @@
+import { Link as RouterLink } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Link from '@mui/material/Link'
@@ -58,15 +59,25 @@ function Footer() {
                 gap: 1.5
               }}
             >
-              <Link href="/#about" color="inherit" underline="hover">
+              <Link
+                component={RouterLink}
+                to={{ pathname: '/', hash: '#about' }}
+                color="inherit"
+                underline="hover"
+              >
                 About Us
               </Link>
 
-              <Link href="/#services" color="inherit" underline="hover">
+              <Link
+                component={RouterLink}
+                to={{ pathname: '/', hash: '#services' }}
+                color="inherit"
+                underline="hover"
+              >
                 Our Services
               </Link>
 
-              <Link href="/membership" color="inherit" underline="hover">
+              <Link component={RouterLink} to="/membership" color="inherit" underline="hover">
                 Membership
               </Link>
             </Box>

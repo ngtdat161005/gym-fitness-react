@@ -10,6 +10,7 @@ function Services() {
       component="section"
       id="services"
       sx={{
+        scrollMarginTop: (theme) => theme.trello.appBarHeight,
         maxWidth: 1200,
         mx: 'auto',
         px: 2,
