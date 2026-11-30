@@ -1,3 +1,5 @@
+import usePageMeta from '../../hooks/usePageMeta.js'
+import pageMeta from '../../data/pageMeta.json'
 import { useContext } from 'react'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
@@ -13,6 +15,7 @@ import { getFacilityName } from '../../data/facilities.js'
 import MembershipSummary from './MembershipSummary.jsx'
 
 function MyMembership() {
+  usePageMeta(pageMeta.myMembership.title, pageMeta.myMembership.description)
   const { user } = useContext(AuthContext)
   const membership = useMemberRequest('member/my-membership.php')
   const bookings = useMemberRequest('member/my-bookings.php')

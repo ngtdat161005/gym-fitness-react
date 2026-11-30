@@ -1,3 +1,5 @@
+import usePageMeta from '../../hooks/usePageMeta.js'
+import pageMeta from '../../data/pageMeta.json'
 import { useContext } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router-dom'
 import Box from '@mui/material/Box'
@@ -12,6 +14,7 @@ import usePublicSchedule from '../../hooks/usePublicSchedule.js'
 import Trainers from './Trainers/Trainers.jsx'
 
 function Classes() {
+  usePageMeta(pageMeta.classes.title, pageMeta.classes.description)
   const { classes, loading, error, reload } = useContext(DataContext)
   const schedule = usePublicSchedule()
   const navigate = useNavigate()

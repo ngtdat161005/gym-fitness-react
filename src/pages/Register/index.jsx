@@ -1,3 +1,5 @@
+import usePageMeta from '../../hooks/usePageMeta.js'
+import pageMeta from '../../data/pageMeta.json'
 import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
@@ -10,6 +12,7 @@ import Alert from '@mui/material/Alert'
 import AuthContext from '../../context/AuthContext.js'
 
 function Register() {
+  usePageMeta(pageMeta.register.title, pageMeta.register.description)
   const { register, loading } = useContext(AuthContext)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')

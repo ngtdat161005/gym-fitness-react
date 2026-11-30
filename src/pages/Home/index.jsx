@@ -1,3 +1,5 @@
+import usePageMeta from '../../hooks/usePageMeta.js'
+import pageMeta from '../../data/pageMeta.json'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Hero from './Hero/Hero.jsx'
@@ -7,6 +9,7 @@ import Services from './Services/Services.jsx'
 import Pricing from './Pricing/Pricing.jsx'
 
 function Home() {
+  usePageMeta(pageMeta.home.title, pageMeta.home.description)
   const location = useLocation()
 
   useEffect(() => {

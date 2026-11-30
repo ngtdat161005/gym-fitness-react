@@ -1,0 +1,53 @@
+{
+  "default": {
+    "title": "Gym Fitness",
+    "description": "Explore Gym Fitness locations, classes and Gold, Diamond or VIP memberships in Ho Chi Minh City."
+  },
+  "home": {
+    "title": "Gym Fitness — Gyms in District 1, District 7 and Thu Duc",
+    "description":
+      "Explore Gym Fitness in District 1, District 7 and Thu Duc, with facilities, group classes and membership plans."
+  },
+  "classes": {
+    "title": "Fitness Classes and Weekly Schedule — Gym Fitness",
+    "description":
+      "Meet our trainers, explore fitness classes and view the monthly timetable across three Gym Fitness locations."
+  },
+  "classDetails": {
+    "title": "Class Details — Gym Fitness",
+    "description":
+      "View class information, trainers and scheduled sessions, then choose a date to book with an eligible membership."
+  },
+  "membership": {
+    "title": "Membership Plans and Prices — Gym Fitness",
+    "description":
+      "Compare Gold, Diamond and VIP membership plans, quarterly and yearly prices, gym access and included benefits."
+  },
+  "contact": {
+    "title": "Contact Us — Gym Fitness",
+    "description":
+      "Find Gym Fitness contact details and get information about our three gyms, membership plans and group classes."
+  },
+  "login": {
+    "title": "Login — Gym Fitness",
+    "description":
+      "Sign in to your Gym Fitness account to view your profile, check your membership and manage your class bookings."
+  },
+  "register": {
+    "title": "Register — Gym Fitness",
+    "description":
+      "Create a Gym Fitness account to manage a profile and view membership and class booking options when signed in."
+  },
+  "profile": {
+    "title": "Profile — Gym Fitness",
+    "description": "Explore Gym Fitness locations, classes and Gold, Diamond or VIP memberships in Ho Chi Minh City."
+  },
+  "myBookings": {
+    "title": "My Bookings — Gym Fitness",
+    "description": "Explore Gym Fitness locations, classes and Gold, Diamond or VIP memberships in Ho Chi Minh City."
+  },
+  "myMembership": {
+    "title": "My Membership — Gym Fitness",
+    "description": "Explore Gym Fitness locations, classes and Gold, Diamond or VIP memberships in Ho Chi Minh City."
+  }
+}

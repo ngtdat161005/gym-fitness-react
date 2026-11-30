@@ -1,8 +1,11 @@
+import usePageMeta from '../../hooks/usePageMeta.js'
+import pageMeta from '../../data/pageMeta.json'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Link from '@mui/material/Link'
 
 function Contact() {
+  usePageMeta(pageMeta.contact.title, pageMeta.contact.description)
   return (
     <Box
       sx={{

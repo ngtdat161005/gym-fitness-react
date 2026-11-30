@@ -1,3 +1,5 @@
+import usePageMeta from '../../hooks/usePageMeta.js'
+import pageMeta from '../../data/pageMeta.json'
 import { useContext } from 'react'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
@@ -17,6 +19,10 @@ function ClassDetails() {
   const schedule = usePublicSchedule(Number(id), searchParams.get('month') || '')
   const { sessions } = schedule
   const fitnessClass = classes.find((item) => item.id === Number(id))
+  usePageMeta(
+    fitnessClass ? fitnessClass.name + ' — Gym Fitness' : pageMeta.classDetails.title,
+    pageMeta.classDetails.description
+  )
 
   if (loading || error) {
     return <DataStatus loading={loading} error={error} onRetry={reload} />

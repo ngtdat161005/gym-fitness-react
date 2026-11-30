@@ -1,3 +1,5 @@
+import usePageMeta from '../../hooks/usePageMeta.js'
+import pageMeta from '../../data/pageMeta.json'
 // Adapted from Lucian UX/UI Prompt #056, MIT License (c) 2026 Seokwoooo.
 import { useContext, useId, useState } from 'react'
 import Box from '@mui/material/Box'
@@ -12,6 +14,7 @@ import MembershipPlanCard from './MembershipPlanCard.jsx'
 import './membership.css'
 
 function Membership() {
+  usePageMeta(pageMeta.membership.title, pageMeta.membership.description)
   const selectorId = useId()
   const { plans: membershipPlans, loading, error, reload } = useContext(DataContext)
   const [durationMonths, setDurationMonths] = useState(12)

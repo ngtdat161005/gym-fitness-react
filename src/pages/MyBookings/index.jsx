@@ -1,3 +1,5 @@
+import usePageMeta from '../../hooks/usePageMeta.js'
+import pageMeta from '../../data/pageMeta.json'
 import { useState } from 'react'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
@@ -19,6 +21,7 @@ import DataStatus from '../../components/DataStatus/DataStatus.jsx'
 import BookingCard from './BookingCard.jsx'
 
 function MyBookings() {
+  usePageMeta(pageMeta.myBookings.title, pageMeta.myBookings.description)
   const bookings = useMemberRequest('member/my-bookings.php')
   const [view, setView] = useState('upcoming')
   const [selectedBooking, setSelectedBooking] = useState(null)

@@ -1,3 +1,5 @@
+import usePageMeta from '../../hooks/usePageMeta.js'
+import pageMeta from '../../data/pageMeta.json'
 import { useContext } from 'react'
 import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
@@ -14,6 +16,7 @@ import PersonalInformation from './PersonalInformation.jsx'
 import Security from './Security.jsx'
 
 function Profile() {
+  usePageMeta(pageMeta.profile.title, pageMeta.profile.description)
   const { user } = useContext(AuthContext)
   const profile = useMemberRequest('member/profile.php')
   const initials = user.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
