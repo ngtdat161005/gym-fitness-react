@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from 'react'
 import AuthContext from '../context/AuthContext.js'
 import { apiFetch } from '../api.js'
 
-function useMemberRequest(path) {
+function useMemberRequest(path, { keepPreviousData = false } = {}) {
   const { user } = useContext(AuthContext)
   const userId = user.id
   const [revision, setRevision] = useState(0)
@@ -10,7 +10,7 @@ function useMemberRequest(path) {
 
   useEffect(() => {
     const controller = new AbortController()
-    setResult({ data: null, loading: true, error: '' })
+    setResult((current) => ({ data: keepPreviousData ? current.data : null, loading: true, error: '' }))
 
     async function loadData() {
       try {
@@ -27,7 +27,7 @@ function useMemberRequest(path) {
 
     loadData()
     return () => controller.abort()
-  }, [path, userId, revision])
+  }, [path, userId, revision, keepPreviousData])
 
   function reload() {
     setRevision((current) => current + 1)
