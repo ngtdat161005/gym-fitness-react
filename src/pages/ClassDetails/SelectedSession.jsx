@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useEffect, useRef } from 'react'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
@@ -11,9 +11,25 @@ import MemberBookingAction from './MemberBookingAction.jsx'
 function SelectedSession({ session, className, trainerName }) {
   const { user, loading, error } = useContext(AuthContext)
   const location = useLocation()
+  const selectedSessionRef = useRef(null)
+
+  useEffect(() => {
+    // Keep the booking action visible after choosing a date in the timetable.
+    selectedSessionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [session.id])
 
   return (
-    <Paper variant="outlined" sx={{ p: 3, mb: 4, borderColor: 'schedule.line', backgroundColor: 'schedule.surface' }}>
+    <Paper
+      ref={selectedSessionRef}
+      variant="outlined"
+      sx={{
+        p: 3,
+        mb: 4,
+        borderColor: 'schedule.line',
+        backgroundColor: 'schedule.surface',
+        scrollMarginTop: (theme) => theme.trello.appBarHeight
+      }}
+    >
       <Typography component="h2" variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>Your selected session</Typography>
       <Typography sx={{ mb: 1 }}>{new Date(session.date + 'T12:00:00').toLocaleDateString('en-GB', {
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'

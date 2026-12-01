@@ -56,7 +56,7 @@ function SessionDatesDialog({ group, onClose, onSelect }) {
       </DialogContent>
       <DialogActions sx={{ p: 3, pt: 1, gap: 1 }}>
         <Button color="inherit" onClick={onClose}>Cancel</Button>
-        <Button variant="contained" disabled={!selected} onClick={() => onSelect(selected)}>View session</Button>
+        <Button variant="contained" disabled={!selected} onClick={() => onSelect(selected)}>Continue</Button>
       </DialogActions>
     </Dialog>
   )
