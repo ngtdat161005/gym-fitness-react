@@ -45,6 +45,8 @@ function Facilities() {
           id="gym-district-1"
           title="Gym Fitness — District 1"
           location="District 1, Ho Chi Minh City"
+          description="Our city-centre club, with a window-side cardio floor that suits a quick session before or
+          after work."
           mapUrl="https://www.google.com/maps/search/?api=1&query=District+1+Ho+Chi+Minh+City"
           image="images/facilities/district-1.jpg"
           imageAlt="Treadmills facing large windows at Gym Fitness District 1"
@@ -54,6 +56,7 @@ function Facilities() {
           id="gym-district-7"
           title="Gym Fitness — District 7"
           location="District 7, Ho Chi Minh City"
+          description="A spacious club in District 7, with a range of machines for cardio and strength training."
           mapUrl="https://www.google.com/maps/search/?api=1&query=District+7+Ho+Chi+Minh+City"
           image="images/facilities/district-7.jpg"
           imageAlt="Training floor with exercise machines at Gym Fitness District 7"
@@ -63,6 +66,8 @@ function Facilities() {
           id="gym-thu-duc"
           title="Gym Fitness — Thu Duc"
           location="Thu Duc, Ho Chi Minh City"
+          description="Our strength-focused club, with squat racks and plenty of free-weight space for lifting
+          days."
           mapUrl="https://www.google.com/maps/search/?api=1&query=Thu+Duc+Ho+Chi+Minh+City"
           image="images/facilities/thu-duc.jpg"
           imageAlt="Strength area with squat racks at Gym Fitness Thu Duc"

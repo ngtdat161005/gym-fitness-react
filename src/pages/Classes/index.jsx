@@ -42,7 +42,9 @@ function Classes() {
       </Typography>
 
       <Typography sx={{ color: 'text.secondary', mb: 4 }}>
-        Meet our trainers, explore our classes and find your next session.
+        Meet the trainers who lead our classes, read what each class covers, then pick a date in the monthly
+        timetable. Classes run in two-hour blocks between 07:00 and 22:00. Members with a Diamond or VIP plan valid
+        on the session date can book online. Cancel at least two hours before the start.
       </Typography>
 
       <Trainers />

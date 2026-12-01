@@ -3,7 +3,7 @@ import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined'
 
-function FacilityCard({ id, title, location, mapUrl, image, imageAlt }) {
+function FacilityCard({ id, title, location, description, mapUrl, image, imageAlt }) {
   return (
     <Box
       id={id}
@@ -39,13 +39,17 @@ function FacilityCard({ id, title, location, mapUrl, image, imageAlt }) {
           {title}
         </Typography>
 
+        <Typography sx={{ color: 'text.secondary' }}>
+          {location}
+        </Typography>
+
         <Typography
           sx={{
             color: 'text.secondary',
             mb: 3
           }}
         >
-          {location}
+          {description}
         </Typography>
 
         <Button

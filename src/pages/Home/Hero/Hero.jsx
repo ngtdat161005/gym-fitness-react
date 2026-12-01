@@ -56,7 +56,8 @@ function Hero() {
             color: 'hsl(0, 0%, 85%)'
           }}
         >
-          Explore our gyms, group classes and membership options.
+          Three gyms across Ho Chi Minh City, small group classes led by our trainers, and memberships that fit how
+          often you train. Choose Diamond or VIP for online group-class booking.
         </Typography>
 
         <Button

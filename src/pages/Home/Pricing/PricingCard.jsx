@@ -3,7 +3,7 @@ import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import { Link as RouterLink } from 'react-router-dom'
 
-function PricingCard({ title }) {
+function PricingCard({ title, description }) {
   function handleViewDetails() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }
@@ -34,7 +34,7 @@ function PricingCard({ title }) {
           mb: 3
         }}
       >
-        Explore membership durations, prices and benefits.
+        {description}
       </Typography>
 
       <Button

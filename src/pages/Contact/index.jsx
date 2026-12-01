@@ -24,8 +24,8 @@ function Contact() {
       </Typography>
 
       <Typography sx={{ color: 'text.secondary', mb: 4 }}>
-        Contact us for information about our gyms,
-        memberships and group classes.
+        Questions about memberships, activating a plan or joining a group class? Call or email our customer support
+        team and we will point you to the right club.
       </Typography>
 
       <Typography component="h2" variant="h6" sx={{ mb: 2 }}>

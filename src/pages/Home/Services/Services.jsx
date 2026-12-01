@@ -50,19 +50,22 @@ function Services() {
         <ServiceCard
           Icon={GroupsIcon}
           title="Group Training"
-          description="Train together in instructor-led group classes."
+          description="Instructor-led Strength and Cardio classes in small groups. Your trainer sets the pace,
+          demonstrates each exercise and keeps the session on track."
         />
 
         <ServiceCard
           Icon={SelfImprovementIcon}
           title="Yoga"
-          description="Practice flexibility, balance and breathing through yoga."
+          description="Calm sessions that build flexibility, balance and steady breathing. Each pose is shown step
+          by step, with easier options for beginners."
         />
 
         <ServiceCard
           Icon={DirectionsRunIcon}
-          title="Treadmill"
-          description="Build endurance with walking and running workouts."
+          title="Cardio Zone"
+          description="Treadmills and cardio machines on every training floor. Use them on your own whenever the
+          club is open — no booking needed."
         />
       </Box>
     </Box>

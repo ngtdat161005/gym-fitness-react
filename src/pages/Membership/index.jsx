@@ -58,7 +58,8 @@ function Membership() {
         Membership Plans
       </Typography>
       <Typography sx={{ color: 'membership.muted', textAlign: 'center', mb: 4 }}>
-        Choose your duration. Find your fit.
+        Choose quarterly or yearly, then compare what each tier includes. Contact our team to arrange activation on
+        your account.
       </Typography>
 
       <Box className="membership-selector">

@@ -57,8 +57,18 @@ function About() {
                 lineHeight : 2
               }}
             >
-          Explore our membership plans, meet our trainers, and find a class
-          that fits your routine.
+          Train at our clubs in District 1, District 7 and Thu Duc. Every membership includes all three locations,
+          with cardio machines, strength equipment and free weights.
+            </Typography>
+            <Typography
+              component="p"
+              sx={{
+                color : 'text.secondary',
+                lineHeight : 2
+              }}
+            >
+          An active Diamond or VIP plan also includes trainer-led Yoga, Strength and Cardio classes. Each session
+          lasts two hours; choose your date and book online before you arrive.
             </Typography>
             <Button
               component="a"
@@ -95,7 +105,7 @@ function About() {
             <FitnessCenterIcon sx={{ color : 'primary.main' }} />
 
             <Typography component="span">
-              Trainers
+              Specialist trainers
             </Typography>
           </Box>
           <Box sx={{
@@ -108,7 +118,7 @@ function About() {
             <GroupsIcon sx={{ color : 'primary.main' }} />
 
             <Typography component="span">
-              Members
+              Yoga, Strength & Cardio classes
             </Typography>
           </Box>
           <Box sx={{
@@ -121,7 +131,7 @@ function About() {
             <EmojiEventsIcon sx={{ color : 'primary.main' }} />
 
             <Typography component="span">
-              Experience
+              6 plans, quarterly or yearly
             </Typography>
           </Box>
           <Box sx={{
@@ -134,7 +144,7 @@ function About() {
             <ChatBubbleOutlineIcon sx={{ color : 'primary.main' }} />
 
             <Typography component="span">
-              Reviews
+              Book and cancel online
             </Typography>
           </Box>
         </Box>

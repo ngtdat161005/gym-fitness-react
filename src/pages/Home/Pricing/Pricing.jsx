@@ -29,6 +29,10 @@ function Pricing() {
           Pricing
         </Box>
       </Typography>
+      <Typography sx={{ textAlign: 'center', color: 'text.secondary' }}>
+        Every plan covers all three locations. Compare the tiers below, then choose quarterly or yearly on the
+        membership page.
+      </Typography>
       <Box
         sx={{
           mt: 4,
@@ -41,9 +45,19 @@ function Pricing() {
           gap: 3
         }}
       >
-        <PricingCard title="Gold" />
-        <PricingCard title="Diamond" />
-        <PricingCard title="VIP" />
+        <PricingCard
+          title="Gold"
+          description="Gym floor, free weights and lockers at all three locations. Ideal if you train on your own."
+        />
+        <PricingCard
+          title="Diamond"
+          description="Everything in Gold, plus group classes, a towel set on loan each visit and free motorbike
+          parking."
+        />
+        <PricingCard
+          title="VIP"
+          description="Everything in Diamond, plus a VIP-only shared training area, sauna, steam room and lounge."
+        />
       </Box>
     </Box>
   )
