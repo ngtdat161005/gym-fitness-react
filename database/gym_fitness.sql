@@ -171,9 +171,9 @@ INSERT INTO class_categories (category_id, name) VALUES
 
 -- Giong src/data/classes.js
 INSERT INTO fitness_classes (class_id, category_id, name, description) VALUES
-  (1, 1, 'Morning Yoga',      'Practice breathing, balance and flexibility.'),
-  (2, 2, 'Strength Training', 'Develop strength through guided resistance exercises.'),
-  (3, 3, 'Group Cardio',      'Join a group workout focused on movement and endurance.');
+  (1, 1, 'Morning Yoga',      'Practise breathing, balance and flexibility in a calm two-hour session. Poses are demonstrated step by step, with easier options for beginners.'),
+  (2, 2, 'Strength Training', 'Build strength with guided resistance exercises for the major muscle groups. The trainer checks your technique before you add weight.'),
+  (3, 3, 'Group Cardio',      'A lively group workout of rhythmic movement and intervals to build endurance. Every class starts with a warm-up and ends with a cool-down.');
 
 -- Lich theo tuan giong src/data/sessions.js, moi buoi 2 tieng:
 -- T2 Yoga 07:00 | T3 Strength 09:00 | T4 Cardio 16:00 | T5 Yoga 07:00
