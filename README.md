@@ -41,7 +41,18 @@ Các phiên bản npm cụ thể được khóa trong [package-lock.json](packag
 
 ## Hai phần của dự án
 
-Repo này chứa **frontend, SQL khởi tạo và các migration**. Backend `gym-api` là một repo riêng, cần được cung cấp cùng dự án.
+Repo này chứa **frontend, SQL khởi tạo và các migration**. Backend PHP là một repo riêng:
+
+| Phần | Repo |
+| --- | --- |
+| Frontend + SQL | [ngtdat161005/gym-fitness-react](https://github.com/ngtdat161005/gym-fitness-react) |
+| Backend API | [ngtdat161005/gym-api](https://github.com/ngtdat161005/gym-api) |
+
+```sh
+git clone https://github.com/ngtdat161005/gym-fitness-react.git
+git clone https://github.com/ngtdat161005/gym-api.git <XAMPP>/htdocs/gym-api
+```
+
 `npm ci` chỉ cài frontend, không tải hoặc khởi tạo backend.
 
 ```text
@@ -173,9 +184,10 @@ Build thành công không thay thế việc kiểm tra đăng nhập, CRUD, đ�
 - Cách chạy tích hợp hiện tại là **Vite dev + Apache/PHP + MariaDB**.
 - Bản build hiện dùng đường dẫn asset tương đối. Mở thẳng hoặc tải lại `/classes/1` trên preview làm request JavaScript đến `/classes/assets/` và nhận 404.
 - Triển khai tại `/gym-fitness/` trên Apache còn cần thống nhất base URL, router `basename` và fallback cho deep link.
+- Đã thử triển khai công khai bên ngoài repo: Nginx phục vụ bản build (base `/`) và chuyển API sang PHP-CGI,
+  đưa ra Internet bằng Cloudflare Quick Tunnel với database demo riêng. Đây là bản demo tạm thời, chạy trên máy cá nhân;
+  địa chỉ thay đổi mỗi lần khởi động và không có cam kết uptime. Cấu hình của bản demo không nằm trong repo.
 - Chưa có bộ regression test tự động được duy trì trong repo.
-- API đăng ký hiện chưa chặn mật khẩu vượt giới hạn 72 byte của bcrypt; cần thống nhất với validation đổi mật khẩu.
-- Gán gói với ngày bắt đầu quá lớn có thể trả HTTP 500 khi ngày kết thúc vượt phạm vi database.
 - Báo cáo PDF và ERD của bài nộp được chuẩn bị riêng; chưa nằm trong repo này.
 
 ## Xử lý lỗi thường gặp
