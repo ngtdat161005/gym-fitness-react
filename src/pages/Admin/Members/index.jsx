@@ -1,3 +1,13 @@
+/*
+ * GHI CHÚ HỌC TẬP
+ * Mục đích: tìm/lọc hội viên, mở chi tiết một hàng và tải lại danh sách sau khi gán gói.
+ * Được gọi bởi: route /admin/members trong AdminLayout sau RequireAuth role admin.
+ * Kết quả: bảng MemberRow và trạng thái loading/error/rỗng; tìm tên/email qua API, số điện thoại lọc phía
+ * client.
+ * Phụ thuộc: useMemberRequest, MemberRow.jsx, DataStatus, MUI; admin/members.php và logic gán gói ở
+ * component con.
+ */
+
 import { useEffect, useState } from 'react'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
@@ -33,22 +43,31 @@ function matchesPhone(member, query) {
 }
 
 function AdminMembers() {
+  // search cập nhật ngay theo ô nhập; query chỉ đổi sau khoảng chờ để không gọi API cho từng lần gõ.
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [openId, setOpenId] = useState(null)
 
   // Wait 300 ms after the last key press before searching (debounce)
+  // Mỗi lần search đổi sẽ tạo hẹn giờ 300 ms; chỉ lần gõ cuối còn đủ thời gian mới cập nhật query đã trim.
   useEffect(() => {
     const timer = setTimeout(() => setQuery(search.trim()), 300)
+    // Cleanup xóa hẹn giờ cũ khi gõ tiếp hoặc unmount; nếu không, các từ khóa cũ vẫn lần lượt kích hoạt tìm
+    // kiếm.
     return () => clearTimeout(timer)
   }, [search])
 
   // members.php searches name and email. When the search looks like a phone number,
   // load every member and match the phone number here instead.
   const isPhoneSearch = /^[0-9+().\s-]+$/.test(query)
+  // API hiện chỉ tìm tên/email. Với chuỗi giống số điện thoại, gửi q rỗng để tải danh sách rồi lọc phone tại
+  // client;
+  // matchesPhone bỏ ký tự không phải chữ số trước khi so khớp, còn bộ lọc gói luôn chạy ở client.
   const serverQuery = isPhoneSearch ? '' : query
   const members = useMemberRequest('admin/members.php?q=' + encodeURIComponent(serverQuery), {
+    // Giữ data cũ trong lúc chờ phản hồi để bảng không mất hết hàng mỗi lần đổi query; loading vẫn được hiển
+    // thị.
     keepPreviousData: true
   })
 
@@ -60,6 +79,7 @@ function AdminMembers() {
 
   function handleSearchChange(event) {
     setSearch(event.target.value)
+    // Đóng hàng chi tiết khi đổi tìm kiếm để không giữ ngữ cảnh của một hội viên vừa bị lọc khỏi danh sách.
     setOpenId(null)
   }
 

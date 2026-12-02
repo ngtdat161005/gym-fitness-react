@@ -1,3 +1,12 @@
+/*
+ * GHI CHÚ HỌC TẬP
+ * Mục đích: hiển thị khả năng đặt buổi đã chọn và gửi thao tác đặt sau khi người dùng xác nhận.
+ * Được gọi bởi: phần buổi đã chọn của ClassDetails qua MemberBookingAction với session/tên lớp/HLV.
+ * Kết quả: giao diện Book class, Booked, thông báo hoặc Login to book; không trả dữ liệu ra ngoài
+ * component.
+ * Phụ thuộc: useMemberRequest, api.js, React Router, MUI, facilities.js; booking-status.php và book.php.
+ */
+
 import { useState } from 'react'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
 import Box from '@mui/material/Box'
@@ -15,6 +24,9 @@ import { apiFetch } from '../../api.js'
 import { getFacilityName } from '../../data/facilities.js'
 
 function MemberBookingAction({ session, className, trainerName }) {
+  // Request thứ nhất chỉ hỏi trạng thái để chọn nút/thông báo; chưa tạo booking và không giữ chỗ.
+  // Request POST trong bookClass mới đặt thật; PHP phải kiểm tra lại vì tình trạng có thể đã đổi sau lượt
+  // GET.
   const status = useMemberRequest('member/booking-status.php?sessionId=' + session.id)
   const location = useLocation()
   const [confirmOpen, setConfirmOpen] = useState(false)
@@ -24,16 +36,21 @@ function MemberBookingAction({ session, className, trainerName }) {
   const [needsLogin, setNeedsLogin] = useState(false)
   const booked = Boolean(success) || status.data?.booked
 
+  // Không cho đóng dialog khi đang gửi để trạng thái xác nhận không đổi giữa chừng.
   function closeConfirm() {
     if (!submitting) setConfirmOpen(false)
   }
 
   async function bookClass() {
+    // Chặn xử lý lại khi UI đang gửi, đồng thời vô hiệu hóa nút ở JSX; backend vẫn cần chống trùng bằng
+    // transaction/UNIQUE.
     if (submitting) return
     setSubmitting(true)
     setError('')
 
     try {
+      // Chỉ gửi sessionId; user, quyền membership và sức chứa do server xác định, không lấy từ dữ liệu client
+      // tự khai.
       const result = await apiFetch('member/book.php', {
         method: 'POST', body: { sessionId: session.id }
       })
@@ -42,11 +59,15 @@ function MemberBookingAction({ session, className, trainerName }) {
     } catch (error) {
       setError(error.message)
       setConfirmOpen(false)
+      // 401 nghĩa là cần đăng nhập lại nên đổi sang Login to book và giữ location để quay lại.
+      // Lỗi khác vẫn hiện message và tải lại trạng thái vì điều kiện đặt có thể đã thay đổi; không tự retry
+      // POST.
       if (error.status === 401) {
         setNeedsLogin(true)
       } else {
         status.reload()
       }
+    // Luôn mở lại thao tác sau khi request kết thúc, dù thành công hay thất bại.
     } finally {
       setSubmitting(false)
     }

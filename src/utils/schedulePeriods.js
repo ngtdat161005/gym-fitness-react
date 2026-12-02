@@ -1,3 +1,12 @@
+/*
+ * GHI CHÚ HỌC TẬP
+ * Mục đích: đổi giờ/phút, xác định khung buổi và tính vị trí các thẻ session trên lịch.
+ * Được gọi bởi: PublicWeeklySchedule, AdminDayColumn và các phần nhập/lọc giờ của lịch.
+ * Kết quả: các hàm trả giờ/khung; getSessionLayout trả mảng {session, column, columns, top, height}.
+ * Phụ thuộc: các hằng/hàm trong file; không gọi API. Luật thời gian phía server còn nằm trong
+ * config/rules.php.
+ */
+
 export const pixelsPerHour = 72
 
 export const schedulePeriods = [
@@ -32,7 +41,10 @@ export function getSessionPeriod(startTime, endTime) {
   })
 }
 
+// Thuật toán gồm hai pha: nhóm các session có khoảng giờ nối chồng nhau, rồi cấp cột trong từng nhóm.
+// Hàm dùng đúng danh sách được caller truyền vào; caller chịu trách nhiệm chọn ngày/khung trước khi gọi.
 export function getSessionLayout(sessions, period) {
+  // Sao chép trước khi sort để tính layout không thay đổi thứ tự mảng dữ liệu của caller.
   const sorted = [...sessions].sort((first, second) => {
     return timeToMinutes(first.startTime) - timeToMinutes(second.startTime)
   })
@@ -40,6 +52,8 @@ export function getSessionLayout(sessions, period) {
   let group = []
   let groupEnd = 0
 
+  // Pha 1: groupEnd là giờ kết thúc muộn nhất của nhóm. start >= groupEnd mới mở nhóm khác;
+  // hai buổi chỉ tiếp giáp đầu/cuối không chồng nhau, còn chuỗi chồng gián tiếp vẫn thuộc cùng một nhóm.
   for (const session of sorted) {
     const start = timeToMinutes(session.startTime)
     if (group.length > 0 && start >= groupEnd) {
@@ -53,6 +67,7 @@ export function getSessionLayout(sessions, period) {
   if (group.length > 0) groups.push(group)
 
   const positions = []
+  // Pha 2: laneEnds lưu giờ kết thúc của buổi gần nhất ở mỗi cột trong nhóm hiện tại.
   for (const overlappingSessions of groups) {
     const laneEnds = []
     const groupPositions = []
@@ -60,10 +75,14 @@ export function getSessionLayout(sessions, period) {
     for (const session of overlappingSessions) {
       const start = timeToMinutes(session.startTime)
       const end = timeToMinutes(session.endTime)
+      // Tái sử dụng cột đã rảnh tại start; nếu chưa có cột rảnh thì thêm cột mới, tránh các thẻ chồng giờ đè
+      // lên nhau.
       let column = laneEnds.findIndex((laneEnd) => laneEnd <= start)
       if (column === -1) column = laneEnds.length
       laneEnds[column] = end
 
+      // Đổi phút thành pixel: top tính từ đầu period, height theo thời lượng; chiều cao thể hiện cả khoảng
+      // thời gian buổi tập.
       groupPositions.push({
         session,
         column,
@@ -71,6 +90,7 @@ export function getSessionLayout(sessions, period) {
         height: (end - start) * pixelsPerHour / 60
       })
     }
+    // Chờ xếp hết nhóm mới biết số cột tối đa; gán cùng columns cho các thẻ để caller tính độ rộng nhất quán.
     for (const position of groupPositions) {
       positions.push({ ...position, columns: laneEnds.length })
     }
